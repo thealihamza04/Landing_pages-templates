@@ -1,0 +1,182 @@
+/* ─── Container: covers viewport, passes clicks through ─── */
+.switcher-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ─── Draggable wrapper ─── */
+.switcher {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+/* ─── Circular trigger button ─── */
+.switcher__trigger {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 10, 18, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    outline: none;
+    transition: box-shadow 0.25s ease;
+}
+
+.switcher__trigger:active {
+    cursor: grabbing;
+}
+
+.switcher__trigger:hover {
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Icon inside trigger */
+.switcher__icon {
+    width: 20px;
+    height: 20px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+.switcher__trigger:hover .switcher__icon {
+    opacity: 1;
+}
+
+/* Pulsing ring */
+.switcher__pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    animation: switcher-pulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes switcher-pulse {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* ─── Dropdown menu ─── */
+.switcher__dropdown {
+    width: 240px;
+    background: rgba(8, 8, 16, 0.94);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    z-index: 10000;
+}
+
+/* Section headers */
+.switcher__dropdown-header {
+    padding: 8px 10px 4px;
+}
+
+.switcher__dropdown-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Divider */
+.switcher__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 4px 10px;
+}
+
+/* Menu item */
+.switcher__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.switcher__item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.switcher__item--active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.switcher__item--active:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Item icon container */
+.switcher__item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+    color: inherit;
+}
+
+.switcher__item--active .switcher__item-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Item name */
+.switcher__item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Checkmark for active */
+.switcher__item-check {
+    opacity: 0.4;
+    flex-shrink: 0;
+}
